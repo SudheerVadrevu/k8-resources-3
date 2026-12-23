@@ -1,0 +1,9 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: firstpodra
+spec:
+  containers:
+  - image: nginx
+    container: sudheer
+    
