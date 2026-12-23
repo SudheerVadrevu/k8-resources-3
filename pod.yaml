@@ -5,5 +5,4 @@ metadata:
 spec:
   containers:
   - image: nginx
-    container: sudheer
-    
+    containers: sudheer
