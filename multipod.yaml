@@ -1,0 +1,11 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: multi
+spec:
+  containers:
+  - name: first
+    image: nginx
+  - name: second
+    image: almalinux
+    command: ["sleep", "200"]
