@@ -3,7 +3,7 @@ apiVersion: v1
 metadata:
   name: newservices
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     sudheer: goodboy
     vinnela: badgirl
