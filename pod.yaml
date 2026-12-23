@@ -4,5 +4,5 @@ metadata:
   name: firstpodra
 spec:
   containers:
-  - image: nginx
-    containers: sudheer
+  - name: sudheer
+    image: nginx
