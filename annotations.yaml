@@ -1,0 +1,10 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: wasteboykalyan
+  annotations:
+    githuburl: "https://github.com/SudheerVadrevu/k8-resources-3.git"
+spec:
+  containers:
+  - name: annotationski
+    image: almalinux
