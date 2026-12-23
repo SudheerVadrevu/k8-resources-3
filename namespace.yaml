@@ -1,0 +1,7 @@
+Kind: Namespace
+apiVersion: v1
+metadata: 
+  name: mahaganadhipathi
+  labels:
+    sudheer: goodboy
+    ganesh: lord
