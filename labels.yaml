@@ -1,0 +1,11 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: labelskipod
+  labels:
+    sudheer: worstboy
+    vineela: wastegirl
+spec:
+  containers:
+  - name: sula
+    image: nginx
