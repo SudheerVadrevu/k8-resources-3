@@ -1,0 +1,24 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: configkipod
+  labels:
+  sudheer: wastegadu
+  vinnela: nonwastegirl
+  pranavi: wastekewaste
+spec:
+  containers:
+  - name: sudheer
+    image: nginx
+    env:
+    - name: puku
+      valueFrom:
+        configMapKeyRef:
+          name:  wasteconfig          # The ConfigMap this value comes from.
+          key: pranavi
+
+    - name: sulakya
+      valueFrom:
+        configMapKeyRef:
+          name: wasteconfig          # The ConfigMap this value comes from.
+          key: sudheer  
