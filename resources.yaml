@@ -1,0 +1,15 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: resourceskilimit
+spec:
+  containers:
+  - name: sodhi
+    image: nginx
+    resources:
+      requests:  # ivi soft  requests
+        memory: "64Mi"
+        cpu: "250m"
+      limits: # ivi hard requests
+        memory: "128Mi"
+        cpu: "500m"
