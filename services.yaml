@@ -1,0 +1,17 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: newservices
+spec:
+  selector:
+    sudheer: goodboy
+    vinnela: badgirl
+    pranay: bestboy
+  ports:
+    protocol: TCP
+    port: 80 # idhi service port
+    targetPort: 80 # idhi target port (container port)
+
+
+# ikkada manam ye type ivakapothey adhi cluster IP ani
+# cluster IP port different vundachu and target port/container port different vundavachu

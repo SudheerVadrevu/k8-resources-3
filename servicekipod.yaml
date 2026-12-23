@@ -1,0 +1,12 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: firstpodra
+  labels:
+    sudheer: goodboy
+    vinnela: badgirl
+    pranay: bestboy
+spec:
+  containers:
+  - name: sudheer
+    image: nginx
