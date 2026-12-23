@@ -3,6 +3,7 @@ apiVersion: v1
 metadata:
   name: newservices
 spec:
+  type: NodePort
   selector:
     sudheer: goodboy
     vinnela: badgirl
@@ -11,6 +12,8 @@ spec:
     - protocol: TCP
       port: 80 # idhi service port
       targetPort: 80 # idhi target port (container port)
+      nodePort: 30007
+
 
 
 # ikkada manam ye type ivakapothey adhi cluster IP ani
