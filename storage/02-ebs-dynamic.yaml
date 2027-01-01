@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dyna
+spec:
+  storageClassName: "firstdynamic" 
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 15Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dynakipod
+  labels:
+    sudheer: goodboy
+    vinnela: badgirl
+spec:
+  containers:
+  - name: dynacontainer
+    image: nginx
+    volumeMounts:
+    - name: dynakivolume
+      mountPath: /usr/share/nginx/html
+  nodeSelector:
+    topology.kubernetes.io/zone: us-east-1c
+  volumes:
+  - name: dynakivolume
+    persistentVolumeClaim:
+      claimName: dyna
+---
+
+kind: Service
+apiVersion: v1
+metadata:
+  name: volumekiservice
+spec:
+  type: LoadBalancer
+  selector:
+    sudheer: goodboy
+    vinnela: badgirl
+  ports:
+    - protocol: TCP
+      port: 80 # idhi service port
+      targetPort: 80 # idhi target port (container port)
