@@ -40,8 +40,8 @@ spec:
     volumeMounts:
     - name: statickivolume
       mountPath: /usr/share/nginx/html
-  # nodeSelector:
-  #   topology.kubernetes.io/zone: us-east-1d
+  nodeSelector:
+    topology.kubernetes.io/zone: us-east-1d
   volumes:
   - name: statickivolume
     persistentVolumeClaim:
