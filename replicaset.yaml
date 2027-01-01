@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Replicaset
+metadata:
+  name: replicara
+  labels: 
+    sudheer: wasteboy
+    vineela: goodgirl
+spec:
+  replicas: 2
+  selector:
+  matchLabels:
+    sudheer: wasteboy
+    vineela: goodgirl
+  template:
+    metadata:
+      labels:
+        sudheer: wasteboy
+        vineela: goodgirl
+    spec:
+      containers:
+      - name: foolcontainer
+        image: nginx
+    
