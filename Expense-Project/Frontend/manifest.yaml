@@ -117,10 +117,10 @@ spec:
       - name: frontend
         image: sudheer1995/newfrontend
         volumeMounts:
-            - name: newlycreatednginx
-              mountPath: /etc/nginx/nginx.conf
-              subPath: nginx.conf
-              readOnly: true
+        - name: newlycreatednginx
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+          readOnly: true
       volumes:
       - name: newlycreatednginx
         configMap:
