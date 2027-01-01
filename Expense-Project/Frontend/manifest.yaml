@@ -1,0 +1,49 @@
+# kind: ConfigMap  # In kubernetes everthing is sequential
+# apiVersion: v1
+# metadata:
+#   name: frontendkiconfig
+#   namespace: surabhi
+# data:
+#   DB_HOST: newservices # this is the service component used in mysql
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: frontend
+  namespace: surabhi
+  labels: 
+    project: expense
+    component: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      project: expense
+      component: frontend
+  template:
+    metadata:
+      labels:
+        project: expense
+        component: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: sudheer1995/newfrontend
+        # envFrom:
+        #   - configMapRef:
+        #       name: frontendkiconfig
+                  
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: frontendkiservices
+  namespace: surabhi
+spec:
+  selector:
+    project: expense
+    component: frontend
+  ports:
+    - protocol: TCP
+      port: 80 # idhi service port
+      targetPort: 80 # idhi target port (container port)
