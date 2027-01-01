@@ -17,6 +17,6 @@ spec:
         sudheer: sodhifellow
         vineela: worstfellow
     spec:
-    - name: deploykicontainerra
+    - name: deploykiconra
       image: nginx
       
