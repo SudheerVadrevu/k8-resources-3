@@ -12,50 +12,50 @@ spec:
     fsType: ext4
     volumeHandle: vol-0c04464df7369d1cd
 ---
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: jill-claim
-spec:
-  storageClassName: "" 
-  volumeName: jillvolume # pyina ichina volume ni manam ikkada istham
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 5Gi
+# apiVersion: v1
+# kind: PersistentVolumeClaim
+# metadata:
+#   name: jill-claim
+# spec:
+#   storageClassName: "" 
+#   volumeName: jillvolume # pyina ichina volume ni manam ikkada istham
+#   accessModes:
+#     - ReadWriteOnce
+#   resources:
+#     requests:
+#       storage: 5Gi
 
----
-apiVersion: v1
-kind: Pod
-metadata:
-  name: statickipod
-  labels:
-    sudheer: goodboy
-    vinnela: badgirl
-spec:
-  containers:
-  - name: staticcontainer
-    image: nginx
-    volumeMounts:
-    - name: statickivolume
-      mountPath: /usr/share/nginx/html
-  volumes:
-  - name: statickivolume
-    persistentVolumeClaim:
-      claimName: jill-claim
----
+# ---
+# apiVersion: v1
+# kind: Pod
+# metadata:
+#   name: statickipod
+#   labels:
+#     sudheer: goodboy
+#     vinnela: badgirl
+# spec:
+#   containers:
+#   - name: staticcontainer
+#     image: nginx
+#     volumeMounts:
+#     - name: statickivolume
+#       mountPath: /usr/share/nginx/html
+#   volumes:
+#   - name: statickivolume
+#     persistentVolumeClaim:
+#       claimName: jill-claim
+# ---
 
-kind: Service
-apiVersion: v1
-metadata:
-  name: volumekiservice
-spec:
-  type: LoadBalancer
-  selector:
-    sudheer: goodboy
-    vinnela: badgirl
-  ports:
-    - protocol: TCP
-      port: 80 # idhi service port
-      targetPort: 80 # idhi target port (container port)
+# kind: Service
+# apiVersion: v1
+# metadata:
+#   name: volumekiservice
+# spec:
+#   type: LoadBalancer
+#   selector:
+#     sudheer: goodboy
+#     vinnela: badgirl
+#   ports:
+#     - protocol: TCP
+#       port: 80 # idhi service port
+#       targetPort: 80 # idhi target port (container port)
