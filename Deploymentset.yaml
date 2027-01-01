@@ -6,7 +6,7 @@ metadata:
     sudheer: sodhifellow
     vineela: worstfellow
 spec:
-  replicas: 2
+  replicas: 20
   selector:
     matchLabels:
       sudheer: sodhifellow
