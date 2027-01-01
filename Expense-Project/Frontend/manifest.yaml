@@ -137,6 +137,7 @@ metadata:
   name: frontendkiservices
   namespace: surabhi
 spec:
+  type: LoadBalancer
   selector:
     project: expense
     component: frontend
