@@ -5,4 +5,4 @@ metadata:
 spec:
   containers:
   - name: sudheer
-    image: nginx:stable-perl
+    image: nginx
