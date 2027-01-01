@@ -19,5 +19,6 @@ spec:
     spec:
       containers:
       - name: deploykiconra
-        image: nginx
+        image: nginx:stable-perl
+
       
