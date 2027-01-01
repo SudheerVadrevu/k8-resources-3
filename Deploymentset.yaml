@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployra
+  labels:
+    sudheer: sodhifellow
+    vineela: worstfellow
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      sudheer: sodhifellow
+      vineela: worstfellow
+  template:
+    metadata:
+      labels:
+        sudheer: sodhifellow
+        vineela: worstfellow
+    spec:
+    - name: deploykicontainerra
+      image: nginx
+      
